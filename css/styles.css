@@ -416,3 +416,9 @@ body.drawer-open { overflow: hidden; }
   .notes li, .tl-icon { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 .total-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .6rem 0; } .row-between + .hint { margin-top: .5rem; } .search { max-width: 24rem; }
+
+/* Oils step: oil-only and full-batch weight metrics */
+.oil-total-metric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin: 1rem 0 .5rem; padding: 1rem 1.25rem; background: var(--sage-50, #eef2ea); border-radius: 12px; }
+.oil-total-metric .big-total { flex-direction: column; align-items: flex-start; gap: .15rem; }
+.oil-total-metric .bt-val { font-size: 1.6rem; }
+.oil-total-metric .hint { grid-column: 1 / -1; margin: 0; }

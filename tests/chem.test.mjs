@@ -266,3 +266,13 @@ test('anchor already present: no re-suggestion of owned anchors', () => {
   assert.deepEqual(a.anchorIds, []);
   assert.match(a.text, /already has a base-note anchor/);
 });
+
+test('batch weight = oils + NaOH + water + EOs (SoapCalc live: 1524.64 g incl. 0.5 g fragrance)', () => {
+  // SoapCalc R1 (olive40/coconut30/palm30, 1000 g, SF5, water 38%) showed
+  // "Soap weight before CP cure" 1524.64 g including its default 0.5 g fragrance → 1524.14 g without.
+  const r = computeRecipe(recipe([['olive', 40], ['coconut-76', 30], ['palm', 30]], 1000, 5));
+  near(r.batchWeightG, 1524.14, 0.01);
+  const withEo = computeRecipe({ ...recipe([['olive', 40], ['coconut-76', 30], ['palm', 30]], 1000, 5), eo: { usagePct: 3, blend: [{ id: 'lavender', parts: 1 }] } });
+  near(withEo.batchWeightG, 1524.14 + 30, 0.01);
+  assert.equal(computeRecipe(recipe([['olive', 60]], 1000, 5)).batchWeightG, undefined);
+});

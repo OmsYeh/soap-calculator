@@ -127,6 +127,15 @@ export function createStepOils() {
     renderPicker();
   }
 
+  // Total oil weight metric. Value comes only from the engine result (result.totalOilsG);
+  // class bt-val is also swept by app.js panic().
+  const totalWeightVal = h('strong', { class: 'bt-val num' }, '–');
+  const batchWeightVal = h('strong', { class: 'bt-val num' }, '–');
+  const totalWeight = h('div', { class: 'oil-total-metric' },
+    h('div', { class: 'big-total' }, h('span', { class: 'bt-label' }, 'Oils only'), totalWeightVal),
+    h('div', { class: 'big-total' }, h('span', { class: 'bt-label' }, 'Total batch (oils + lye solution + essential oils)'), batchWeightVal),
+    h('p', { class: 'hint' }, 'Oil weight is set in step 1. The batch total adds the NaOH, water and essential oils: the raw weight going into your mold, before cure. Powders are measured in teaspoons and are not included.'));
+
   const el = h('div', { class: 'step-body' },
     h('p', { class: 'lead' }, 'Choose your base oils. Start from a template, then fine-tune.'),
     h('h3', { class: 'first' }, 'Start from a template'), tplBox,
@@ -135,6 +144,7 @@ export function createStepOils() {
     weightHint,
     h('div', { class: 'table-wrap' }, table), empty,
     h('div', { class: 'total-row' }, totalEl, normBtn),
+    totalWeight,
     h('h3', {}, 'Add more oils'),
     h('label', { class: 'field search' }, 'Search oils', search), picker,
     h('h3', {}, 'Oil mix'), mix.el, mixNote,
@@ -145,6 +155,8 @@ export function createStepOils() {
     sync() { renderRows(); },
     blank() {
       weightCells.forEach(td => { td.textContent = '–'; });
+      totalWeightVal.textContent = '–';
+      batchWeightVal.textContent = '–';
       mix.update(oilSegments({ ok: false }), { total: 100 }); // no gram detail in tips, labels or the table
     },
     refresh(ctx) {
@@ -163,6 +175,8 @@ export function createStepOils() {
       }
       totalEl.textContent = text;
       totalEl.className = `status ${ok ? 'ok' : 'bad'}`;
+      totalWeightVal.textContent = result.ok ? fmtWBoth(result.totalOilsG) : '–';
+      batchWeightVal.textContent = result.ok ? fmtWBoth(result.batchWeightG) : '–';
       weightCells.forEach((td, i) => {
         const r = result.ok && state.rows[i] ? result.oils.find(o => o.id === state.rows[i].id) : null;
         td.textContent = r ? fmtWBoth(r.grams) : '\u2013';

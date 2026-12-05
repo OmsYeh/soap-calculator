@@ -41,7 +41,9 @@ export function createStepRecipe() {
         h('tbody', {}, result.oils.map(o => h('tr', {}, h('td', {}, o.name), h('td', { class: 'num r' }, `${pct1(o.pct)}%`), h('td', { class: 'num r' }, fmtWBoth(o.grams))))))),
       h('dl', { class: 'kv big' },
         row('Sodium hydroxide (NaOH)', fmtWBoth(result.naohG)), row('Distilled water', fmtWBoth(result.waterG)),
-        row('Superfat', `${pct1(result.superfatPct)}%`), row('Lye concentration', `${result.lyeConcentrationPct.toFixed(1)}%`), row('Lye : water', `1 : ${result.waterToLyeRatio.toFixed(2)}`)));
+        row('Total batch weight', fmtWBoth(result.batchWeightG)),
+        row('Superfat', `${pct1(result.superfatPct)}%`), row('Lye concentration', `${result.lyeConcentrationPct.toFixed(1)}%`), row('Lye : water', `1 : ${result.waterToLyeRatio.toFixed(2)}`)),
+      h('p', { class: 'hint' }, 'Total batch weight = oils + NaOH + water + essential oils, before cure. Powders are measured in teaspoons and are not included.'));
     if (result.eo) {
       cardBody.append(h('h3', {}, 'Essential oils'),
         h('dl', { class: 'kv' }, result.eo.items.flatMap(i => row(`${i.name} (${i.pct.toFixed(2)}%)${i.clamped ? ' - clamped' : ''}`, fmtEo(i.grams))),

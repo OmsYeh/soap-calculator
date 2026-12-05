@@ -288,6 +288,9 @@ export function computeRecipe(recipe) {
     water: { ...water },
     lyeConcentrationPct,
     waterToLyeRatio: waterG / naohG,
+    // Raw batch weight before cure: oils + NaOH + water + essential oils.
+    // Powders are measured in teaspoons (no reliable density), so they are not included.
+    batchWeightG: totalOilsG + naohG + waterG + (eo ? eo.totalG : 0),
     qualities,
     eo,
     warnings: [...warnings, ...(eo ? eo.warnings : [])],
