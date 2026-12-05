@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/chem.test.mjs"
+    "test": "node --test tests/chem.test.mjs tests/features.test.mjs tests/ui-logic.test.mjs"
   }
 }

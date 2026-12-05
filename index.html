@@ -3,203 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%2711%27 width=%2724%27 height=%2713%27 rx=%274%27 fill=%27%235f7f5a%27/%3E%3C/svg%3E">
   <title>Cold-process soap recipe calculator</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<a class="skip" href="#recipe-card">Skip to recipe card</a>
+<a class="skip" href="#main">Skip to the calculator</a>
 <header class="site-header no-print">
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="wrap header-row">
-    <h1>Cold-process soap calculator</h1>
-    <fieldset class="unit-toggle">
-      <legend>Display unit</legend>
-      <label><input type="radio" name="unit" value="g" checked> Grams</label>
-      <label><input type="radio" name="unit" value="oz"> Ounces</label>
-    </fieldset>
+    <div class="brand">
+      <span id="logo-slot" class="logo-slot"></span>
+      <div>
+        <h1>Cold-process soap calculator</h1>
+        <p class="tagline">Plan a batch step by step: oils, lye, scent and colour.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="segmented unit-toggle" role="radiogroup" aria-label="Display unit">
+        <label><input type="radio" name="unit" id="unit-g" value="g" checked><span>Grams</span></label>
+        <label><input type="radio" name="unit" id="unit-oz" value="oz"><span>Ounces</span></label>
+      </div>
+      <button type="button" class="btn secondary" id="btn-recipes" aria-haspopup="dialog">My recipes</button>
+    </div>
   </div>
-  <p class="disclaimer wrap" role="note"><strong>Verify on a second calculator before your first batch.</strong> Oil values come from SoapCalc's oil table. Sodium hydroxide (NaOH) bar soap only: potassium hydroxide (KOH) and liquid soap are out of scope.</p>
+  <p class="safety wrap" role="note"><strong>Verify on a second calculator before your first batch.</strong> Oil values come from SoapCalc's oil table. Sodium hydroxide (NaOH) bar soap only: potassium hydroxide (KOH) and liquid soap are out of scope.</p>
 </header>
 
-<main class="wrap layout">
-  <div class="col-inputs no-print">
-
-    <section class="card" id="sec-batch" aria-labelledby="h-batch">
-      <h2 id="h-batch">1. Batch size</h2>
-      <fieldset class="modes">
-        <legend>How do you want to set the batch size?</legend>
-        <label><input type="radio" name="batchmode" value="preset" checked> Oil weight</label>
-        <label><input type="radio" name="batchmode" value="dims"> Mold dimensions</label>
-        <label><input type="radio" name="batchmode" value="volume"> Mold volume</label>
-      </fieldset>
-
-      <div id="batch-preset" class="panel">
-        <div class="btn-row" role="group" aria-label="Preset batch sizes" id="preset-buttons"></div>
-        <label class="field"><span>Total oils (<span class="unit-label">g</span>)</span>
-          <input type="number" id="in-total" min="0" step="any" inputmode="decimal">
-        </label>
-      </div>
-      <div id="batch-dims" class="panel" hidden>
-        <div class="grid3">
-          <label class="field">Length <input type="number" id="in-L" min="0" step="any" inputmode="decimal" value="24"></label>
-          <label class="field">Width <input type="number" id="in-W" min="0" step="any" inputmode="decimal" value="8"></label>
-          <label class="field">Height (fill) <input type="number" id="in-H" min="0" step="any" inputmode="decimal" value="6"></label>
-        </div>
-        <label class="field">Dimension unit
-          <select id="in-dimunit"><option value="cm">cm</option><option value="in">inches</option></select>
-        </label>
-      </div>
-      <div id="batch-volume" class="panel" hidden>
-        <label class="field">Mold volume (ml) <input type="number" id="in-volume" min="0" step="any" inputmode="decimal" value="1000"></label>
-      </div>
-      <div id="factor-wrap" class="panel" hidden>
-        <label class="field" for="in-factor">Oils-to-volume factor (0.60&ndash;0.75; default 0.69)</label>
-        <div class="slider-row">
-          <input type="range" id="in-factor-range" min="0.6" max="0.75" step="0.01" value="0.69" aria-label="Factor slider">
-          <input type="number" id="in-factor" min="0.6" max="0.75" step="0.01" value="0.69" inputmode="decimal">
-        </div>
-      </div>
-      <p class="result-line">Total oil weight: <strong id="batch-total" class="num">&ndash;</strong></p>
-      <p class="msg error" id="batch-msg" role="alert" hidden></p>
-    </section>
-
-    <section class="card" id="sec-oils" aria-labelledby="h-oils">
-      <h2 id="h-oils">2. Base oils</h2>
-      <fieldset class="modes">
-        <legend>Enter oils by</legend>
-        <label><input type="radio" name="oilentry" value="pct" checked> Enter by %</label>
-        <label><input type="radio" name="oilentry" value="weight"> Enter by weight</label>
-      </fieldset>
-      <p class="hint" id="oil-weight-hint" hidden>Weights are used only to work out each oil's percentage. The batch size above sets the real total.</p>
-
-      <label class="field">Search oils
-        <input type="search" id="oil-search" placeholder="e.g. olive" autocomplete="off">
-      </label>
-      <ul class="pick-list" id="oil-list" aria-label="Available oils"></ul>
-
-      <div class="table-wrap">
-        <table class="data" id="oil-table">
-          <caption class="sr-only">Oils in this recipe</caption>
-          <thead><tr><th scope="col">Oil</th><th scope="col" class="r" id="oil-val-head">%</th><th scope="col" class="r">Weight</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
-          <tbody id="oil-rows"></tbody>
-        </table>
-      </div>
-      <p class="hint" id="oil-empty">No oils yet. Search above and add at least one.</p>
-      <div class="total-row">
-        <span id="oil-total" class="status" role="status" aria-live="polite"></span>
-        <button type="button" id="btn-normalize" class="btn secondary">Normalize to 100%</button>
-      </div>
-
-      <div id="qualities-wrap" hidden>
-        <h3>Soap qualities</h3>
-        <div id="qualities"></div>
-        <h3>Fatty acid profile</h3>
-        <ul class="fa-list" id="fatty"></ul>
-      </div>
-      <div id="warnings-wrap" hidden>
-        <h3>Warnings</h3>
-        <ul class="notes" id="warnings"></ul>
-      </div>
-    </section>
-
-    <section class="card" id="sec-lye" aria-labelledby="h-lye">
-      <h2 id="h-lye">3. Lye solution (NaOH)</h2>
-      <p class="hint">Sodium hydroxide for bar soap only. KOH and liquid soap are out of scope.</p>
-      <label class="field" for="in-sf">Superfat (%, 0&ndash;15)</label>
-      <div class="slider-row">
-        <input type="range" id="in-sf-range" min="0" max="15" step="0.5" value="5" aria-label="Superfat slider">
-        <input type="number" id="in-sf" min="0" max="15" step="0.5" value="5" inputmode="decimal">
-      </div>
-      <label class="field">Water method
-        <select id="in-watermode">
-          <option value="percentOfOils">Water as % of oils</option>
-          <option value="ratio">Lye : water ratio</option>
-          <option value="concentration">Lye concentration %</option>
-        </select>
-      </label>
-      <label class="field"><span id="water-label">Water as % of oils</span>
-        <input type="number" id="in-water" min="0" step="any" inputmode="decimal">
-      </label>
-      <p class="hint" id="water-hint"></p>
-      <div id="lye-out"></div>
-    </section>
-
-    <section class="card" id="sec-eo" aria-labelledby="h-eo">
-      <h2 id="h-eo">4. Essential oils</h2>
-      <details id="owned-details">
-        <summary>My essential oils (tick the ones you own)</summary>
-        <div class="owned-grid" id="owned-list"></div>
-      </details>
-
-      <div class="eo-add">
-        <label class="field">Add to blend
-          <select id="eo-select"></select>
-        </label>
-        <button type="button" class="btn" id="btn-eo-add">Add</button>
-      </div>
-
-      <label class="field" for="in-eo-usage">Usage (% of total oil weight, 0.5&ndash;5)</label>
-      <div class="slider-row">
-        <input type="range" id="in-eo-range" min="0.5" max="5" step="0.1" value="3" aria-label="Usage slider">
-        <input type="number" id="in-eo-usage" min="0.5" max="5" step="0.1" value="3" inputmode="decimal">
-      </div>
-
-      <div class="table-wrap">
-        <table class="data" id="blend-table" hidden>
-          <caption class="sr-only">Essential oil blend (relative parts)</caption>
-          <thead><tr><th scope="col">Essential oil</th><th scope="col" class="r">Parts</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
-          <tbody id="blend-rows"></tbody>
-        </table>
-      </div>
-      <p class="hint" id="blend-empty">Tick the oils you own, then add them to the blend. Parts are relative: 2 and 1 means two thirds and one third.</p>
-      <div id="eo-out"></div>
-    </section>
-
-    <section class="card" id="sec-recipes" aria-labelledby="h-rec">
-      <h2 id="h-rec">5. Recipes</h2>
-      <label class="field">Recipe name <input type="text" id="in-name" maxlength="100" value="My first soap" autocomplete="off"></label>
-      <div class="btn-row">
-        <button type="button" class="btn" id="btn-save">Save as new</button>
-        <button type="button" class="btn secondary" id="btn-update" disabled>Update loaded recipe</button>
-      </div>
-      <p class="msg" id="rec-msg" role="status" aria-live="polite"></p>
-      <ul class="saved" id="saved-list"></ul>
-
-      <h3>Scale</h3>
-      <div class="scale-row">
-        <label class="field"><span>New total oils (<span class="unit-label">g</span>)</span> <input type="number" id="in-scale" min="0" step="any" inputmode="decimal"></label>
-        <button type="button" class="btn secondary" id="btn-scale">Scale current recipe</button>
-      </div>
-      <p class="hint">Scaling keeps all percentages and recomputes lye, water and fragrance from scratch.</p>
-
-      <h3>Export / import</h3>
-      <label class="field">Recipe JSON <textarea id="in-json" rows="5" spellcheck="false"></textarea></label>
-      <div class="btn-row">
-        <button type="button" class="btn secondary" id="btn-export">Export current</button>
-        <button type="button" class="btn secondary" id="btn-import">Import from text</button>
-        <label class="btn secondary file-btn">Choose file<input type="file" id="in-file" accept=".json,application/json"></label>
-      </div>
-    </section>
+<div id="app-main" class="wrap app">
+  <div id="stepper-slot" class="no-print"></div>
+  <div class="layout">
+    <main id="main" class="flow" tabindex="-1">
+      <noscript><p class="msg error">This calculator needs JavaScript. Please enable it to continue.</p></noscript>
+      <div id="panels"></div>
+      <div class="step-nav no-print" id="step-nav"></div>
+    </main>
+    <div id="summary-slot" class="summary-slot no-print"></div>
   </div>
+  <footer class="site-footer no-print">
+    <p><strong>Data sources.</strong> Oil SAP values, fatty acids, iodine and INS: SoapCalc oil table. Essential oil maximums: Tisserand &amp; Young, <em>Essential Oil Safety</em> (2nd ed., 2014) dermal maximums; these are for leave-on products, so they are conservative for rinse-off soap. "No data" means no maximum is known and only the overall 5% ceiling is applied. Retention tiers are soapmaking community consensus, not measurements. Powder amounts are typical starting ranges from soapmaking practice, in level teaspoons.</p>
+    <p>This tool can make mistakes. Always check the numbers on a second calculator before your first batch, and wear eye and skin protection when working with lye.</p>
+  </footer>
+</div>
 
-  <div class="col-outputs">
-    <section class="card" id="recipe-card" aria-labelledby="h-card" tabindex="-1">
-      <div class="card-head">
-        <h2 id="h-card">Recipe card</h2>
-        <button type="button" class="btn secondary no-print" id="btn-print">Print</button>
-      </div>
-      <div id="card-body"></div>
-    </section>
-    <section class="card" id="instructions" aria-labelledby="h-steps">
-      <h2 id="h-steps">Instructions</h2>
-      <div id="steps-body"></div>
-    </section>
-  </div>
-</main>
-
-<footer class="site-footer wrap no-print">
-  <p><strong>Data sources.</strong> Oil SAP values, fatty acids, iodine and INS: SoapCalc oil table. Essential oil maximums: Tisserand &amp; Young, <em>Essential Oil Safety</em> (2nd ed., 2014) dermal maximums; these are for leave-on products, so they are conservative for rinse-off soap. "No data" means no maximum is known and only the overall 5% ceiling is applied. Retention tiers are soapmaking community consensus, not measurements.</p>
-  <p>This tool can make mistakes. Always check the numbers on a second calculator before your first batch, and wear eye and skin protection when working with lye.</p>
-</footer>
+<div id="drawer-slot" class="no-print"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

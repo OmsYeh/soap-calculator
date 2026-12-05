@@ -2,6 +2,7 @@
 
 import { OIL_BY_ID } from './oils.js';
 import { EO_BY_ID } from './essential-oils.js';
+import { ADDITIVE_BY_ID } from './additives.js';
 
 const RECIPES_KEY = 'cpsoap.recipes.v1';
 const OWNED_KEY = 'cpsoap.ownedEos.v1';
@@ -61,11 +62,26 @@ export function sanitizeRecipe(input) {
       eo = { usagePct: raw.eo.usagePct, blend };
     }
   }
+  // Powders are optional: recipes saved before powders existed have no `additives` and load as [].
+  const additives = [];
+  if (raw.additives !== undefined && raw.additives !== null) {
+    if (!Array.isArray(raw.additives)) problems.push('additives must be a list');
+    else {
+      const unknown = [], seen = new Set();
+      for (const a of raw.additives) {
+        if (!a || typeof a.id !== 'string' || !fin(a.ratePer500) || a.ratePer500 <= 0) { problems.push('each powder needs an id and a ratePer500 above 0'); break; }
+        if (!Object.hasOwn(ADDITIVE_BY_ID, a.id)) unknown.push(a.id);
+        else if (seen.has(a.id)) continue; // duplicate: keep the first, drop the rest
+        else { seen.add(a.id); additives.push({ id: a.id, ratePer500: Math.min(a.ratePer500, ADDITIVE_BY_ID[a.id].max) }); }
+      }
+      if (unknown.length) problems.push(`unknown powder id(s): ${unknown.join(', ')}`);
+    }
+  }
   if (problems.length) return { ok: false, error: `Invalid recipe: ${problems.join('; ')}.` };
   const name = typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim().slice(0, 100) : 'Imported recipe';
   return {
     ok: true,
-    recipe: { name, totalOilsG: raw.totalOilsG, oils, superfatPct: raw.superfatPct, water: { mode: raw.water.mode, value: raw.water.value }, eo },
+    recipe: { name, totalOilsG: raw.totalOilsG, oils, superfatPct: raw.superfatPct, water: { mode: raw.water.mode, value: raw.water.value }, eo, additives },
   };
 }
 

@@ -213,7 +213,8 @@ export function computeEOs(totalOilsG, usagePct, blend, ownedEoIds = []) {
         : 'Over half the blend is low-retention citrus. A base-note anchor (e.g. patchouli, vetiver, cedarwood) at 20–30% of the blend would help; none is in your owned list.',
       anchorIds: anchorShare >= 20 ? [] : anchors.map(a => a.id),
     });
-    suggestions.push({ code: 'kaolin', text: `Add kaolin clay as a scent anchor: about ${kaolinTsp(totalOilsG)} tsp (1 tsp per 500 g oils), dispersed in a little of the liquid oils before adding lye.` });
+    // No amount here: powder amounts come only from computeAdditives() (step 5).
+    suggestions.push({ code: 'kaolin', text: 'Add kaolin clay as a scent anchor at about 1 tsp per 500 g oils (step 5).' });
   }
 
   const tier = score >= 2.5 ? 'High' : score >= 1.75 ? 'Medium' : 'Low';
