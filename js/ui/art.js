@@ -46,6 +46,8 @@ const UI = {
   print: 'M7 9V3h10v6 M7 17H4v-7h16v7h-3 M7 14h10v7H7z',
   left: 'M15 6l-6 6 6 6',
   right: 'M9 6l6 6-6 6',
+  lock: 'M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3',
+  unlock: 'M6 11h12v9H6z M8 11V8a4 4 0 0 1 7.5-1',
   leaf: 'M5 19c0-9 5-14 14-14 0 9-5 14-14 14z M5 19l8-8',
 };
 export function uiIcon(name, size = 18) {

@@ -422,3 +422,50 @@ body.drawer-open { overflow: hidden; }
 .oil-total-metric .big-total { flex-direction: column; align-items: flex-start; gap: .15rem; }
 .oil-total-metric .bt-val { font-size: 1.6rem; }
 .oil-total-metric .hint { grid-column: 1 / -1; margin: 0; }
+
+/* ---------- Oils step: "Design for me" ---------- */
+.step-body > .segmented { margin: .25rem 0 .75rem; }
+.design-panel { margin: .25rem 0 1rem; padding: 1rem 1.1rem; background: var(--accent-soft); border: 1px solid var(--accent-mid); border-radius: 12px; }
+.design-panel h4 { font-size: 1.02rem; margin: 1rem 0 .4rem; }
+.design-panel .first-hint { margin-top: 0; color: var(--ink); }
+.chip-cap { font-size: .75rem; font-weight: 500; color: var(--muted); }
+.chip[aria-pressed=true] .chip-cap { color: #e3ecdf; }
+.dz-custom { display: inline-block; margin-bottom: .5rem; font-size: .85rem; font-weight: 700; color: var(--warn); }
+.dz-row { margin: .5rem 0 .25rem; }
+.dz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; }
+.dz-name { font-weight: 700; min-width: 7.5rem; }
+.dz-read { font-size: .9rem; color: var(--ink); flex: 1; min-width: 10rem; }
+.dz-care { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .88rem; color: var(--muted); cursor: pointer; margin-left: auto; }
+.dz-care input { width: 20px; height: 20px; accent-color: var(--accent-dark); margin: 0; cursor: pointer; }
+.dz-slider { position: relative; height: 56px; }
+.dz-track { position: absolute; left: 0; right: 0; top: 17px; height: 10px; background: #e1dac8; border-radius: 99px; }
+.dz-band { position: absolute; top: 0; bottom: 0; background: var(--accent-mid); border-radius: 3px; }
+.dz-input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; top: 0; width: 100%; height: 44px; margin: 0; padding: 0; background: transparent; min-width: 0; }
+.dz-input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.dz-input::-moz-range-track { height: 44px; background: transparent; }
+.dz-input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: var(--accent-dark); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.dz-input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent-dark); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.dz-input:focus-visible { outline: none; }
+.dz-input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dz-input:focus-visible::-moz-range-thumb { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dz-marker { position: absolute; top: 40px; width: 0; height: 0; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--ink); transition: left .45s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+.dz-row.is-off .dz-slider, .dz-row.is-off .dz-read, .dz-row.is-off .dz-name { opacity: .4; }
+.dz-note { margin: .1rem 0 .4rem; padding: .5rem .75rem; background: var(--warn-bg); border-left: 4px solid #c58a1b; border-radius: 8px; font-size: .92rem; color: #3d2a05; }
+.dz-note-text { margin: 0; }
+.dz-sugg { display: inline-flex; flex-wrap: wrap; gap: .4rem; vertical-align: middle; }
+.dz-dropped { margin: .75rem 0 0; }
+.dz-err { margin-top: .75rem; }
+.dz-err .msg { margin: .25rem 0 0; }
+.lock-btn { border: 1.5px solid var(--line-strong); background: #fff; color: var(--muted); }
+.lock-btn[aria-pressed=true] { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.oil-table:not(.is-design) .lock-col { display: none; }
+@media (max-width: 640px) {
+  .design-panel { padding: .85rem .75rem; }
+  .dz-care { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .oil-table.is-design th, .oil-table.is-design td { padding: .3rem .25rem; }
+  .oil-table.is-design td input[type=number] { width: 4.5rem; padding: .5rem .4rem; }
+  .oil-table.is-design .btn.small { padding: .3rem .55rem; font-size: .8rem; }
+  .oil-table.is-design .icon-btn { width: 40px; height: 40px; }
+}

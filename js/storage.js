@@ -6,6 +6,7 @@ import { ADDITIVE_BY_ID } from './additives.js';
 
 const RECIPES_KEY = 'cpsoap.recipes.v1';
 const OWNED_KEY = 'cpsoap.ownedEos.v1';
+const OWNED_OILS_KEY = 'cpsoap.ownedOils.v1';
 const WATER_MODES = ['ratio', 'concentration', 'percentOfOils'];
 const fin = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -151,3 +152,10 @@ export function getOwnedEos() {
   return Array.isArray(v) ? v.filter(id => typeof id === 'string' && Object.hasOwn(EO_BY_ID, id)) : [];
 }
 export function setOwnedEos(ids) { return write(OWNED_KEY, ids.filter(id => typeof id === 'string' && Object.hasOwn(EO_BY_ID, id))); }
+
+/** Base oils the user has on hand (used by the oil designer). Unknown ids are dropped. */
+export function getOwnedOils() {
+  const v = read(OWNED_OILS_KEY, []);
+  return Array.isArray(v) ? [...new Set(v.filter(id => typeof id === 'string' && Object.hasOwn(OIL_BY_ID, id)))] : [];
+}
+export function setOwnedOils(ids) { return write(OWNED_OILS_KEY, [...new Set(ids.filter(id => typeof id === 'string' && Object.hasOwn(OIL_BY_ID, id)))]); }

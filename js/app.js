@@ -151,6 +151,7 @@ function loadRecipe(r, id = null) {
   state.name = r.name;
   state.batchMode = 'preset'; state.presetG = r.totalOilsG;
   state.oilEntry = 'pct';
+  state.oilMode = 'manual'; // a loaded recipe is shown as-is, not re-designed
   state.rows = r.oils.map(o => ({ id: o.id, val: o.pct }));
   state.superfat = r.superfatPct;
   state.waterMode = r.water.mode; state.waterValues[r.water.mode] = r.water.value;

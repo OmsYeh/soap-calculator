@@ -3,6 +3,10 @@
 
 import { moldVolumeMl, oilsFromVolume, percentFromGrams, LIMITS, WATER_DEFAULTS } from '../chem.js';
 import * as store from '../storage.js';
+import { GOALS } from '../optimizer.js';
+
+export const OIL_MODE_KEY = 'cpsoap.oilMode';
+function savedOilMode() { try { return sessionStorage.getItem(OIL_MODE_KEY) === 'design' ? 'design' : 'manual'; } catch { return 'manual'; } }
 
 export const DEFAULT_ROWS = () => [{ id: 'olive', val: 40 }, { id: 'coconut-76', val: 30 }, { id: 'palm', val: 30 }];
 
@@ -11,6 +15,15 @@ export const state = {
   name: 'My first soap',
   batchMode: 'preset', presetG: 1000, dims: { L: 24, W: 8, H: 6, unit: 'cm' }, volumeMl: 1000, factor: LIMITS.moldFactor.default,
   oilEntry: 'pct',
+  oilMode: savedOilMode(), // 'manual' (set % myself) | 'design' (Design for me)
+  design: {
+    owned: store.getOwnedOils(),
+    targets: { ...GOALS.balanced.targets },
+    dontCare: {}, // {quality: true} = weight 0
+    locks: {}, // {oilId: wholePct}
+    result: null, // last successful designOils() result (for the achieved markers)
+    errors: [],
+  },
   rows: DEFAULT_ROWS(), // val = % or grams per oilEntry
   superfat: LIMITS.superfat.default,
   waterMode: 'percentOfOils',
